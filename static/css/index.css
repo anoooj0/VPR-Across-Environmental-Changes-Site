@@ -751,3 +751,149 @@ a:focus {
 
 
 
+
+/* Project palette and benchmark explorer */
+.project-hero {
+  color: #f0faff;
+  background:
+    linear-gradient(115deg, rgb(18 31 77 / 0.97), rgb(31 42 101 / 0.90) 54%, rgb(8 69 76 / 0.86)),
+    url("../images/nordland-seasons.jpg") center / cover;
+  border-bottom: 4px solid #35c9ad;
+}
+
+.project-hero .publication-title {
+  color: #fff !important;
+  font-size: clamp(2.3rem, 5vw, 4rem) !important;
+}
+
+.project-hero .hero-body {
+  padding-block: clamp(3.5rem, 9vw, 7rem);
+}
+
+.project-hero .publication-authors {
+  color: #d9ebfb;
+}
+
+.project-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: safe center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  border-bottom: 1px solid #cadce9;
+}
+
+#main-content > section[id] {
+  scroll-margin-top: 3.5rem;
+}
+
+.project-nav .button[aria-current="location"] {
+  background: #74e4ce;
+  color: #132f38;
+}
+
+.project-nav .button[aria-current="location"]:hover {
+  background: #abf6e7;
+  color: #132f38;
+}
+
+#overview {
+  background: #eef9fa;
+}
+
+#implementation {
+  background: #f2f1fc;
+}
+
+#implementation figure img {
+  border-radius: var(--border-radius);
+}
+
+#final-results {
+  background: linear-gradient(155deg, #edf9fa, #f8f5fe 62%, #fff);
+}
+
+.results-explorer {
+  margin-block: 1.5rem;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid #cadce9;
+  border-radius: var(--border-radius-lg);
+  background: #fff;
+  color: #1e293b;
+  box-shadow: var(--shadow-md);
+}
+
+.results-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.results-controls label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+.results-controls select {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #879bb7;
+  border-radius: 0.5rem;
+  background: #f7f9ff;
+  color: #172d50;
+  font: inherit;
+}
+
+.results-controls select:focus-visible,
+.project-nav a:focus-visible {
+  outline: 3px solid #008680;
+  outline-offset: 3px;
+}
+
+.results-scale {
+  color: #435771;
+  font-size: 0.9rem;
+}
+
+.results-bar-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  margin-top: 0.75rem;
+}
+
+.results-track {
+  grid-column: 1 / -1;
+  height: 0.65rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #e7edf6;
+}
+
+.results-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bar-color);
+  transform-origin: left;
+  animation: results-bar-in 280ms ease-out both;
+}
+
+.results-bar.is-sift { --bar-color: #8851a9; }
+.results-bar.is-salad { --bar-color: #355dc2; }
+.results-bar.is-standard { --bar-color: #bb5c18; }
+.results-bar.is-adaptive { --bar-color: #008077; }
+
+@keyframes results-bar-in {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .results-bar { animation: none; }
+}
